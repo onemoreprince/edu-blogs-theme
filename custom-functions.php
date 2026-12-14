@@ -29,6 +29,8 @@ function load_custom_modules() {
         'welcome-email.php',             // Welcome email & magic link
         'post-content-fixer.php',        // Dash fixer & self-link remover (cron)
         'category-redirect-manager.php', // Auto 301 redirects on category slug rename
+        'syllabus-trailing-slash.php',   // Trailing slash on syllabus links, on save and once for existing ones
+        'orphan-post-cleaner.php',       // Posts > Orphan Posts: delete posts missing from every syllabus
         'nofollow-external-links.php',   // Nofollow external links except network sites (list from footer)
         'sheet-modified-date.php',       // Google Sheet sets post modified date via REST
         'footer-sites.php',              // Show "other sites" footer block only on homepage & contact
