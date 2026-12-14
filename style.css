@@ -7,7 +7,7 @@ Description: A custom theme for bunch of educational blog I manage. It contains 
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Version: 4.12.0
+Version: 4.13.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: education-blogs
@@ -83,6 +83,28 @@ div.edu-post-content h6 {
 .pmb-print-this-page.wp-block-button a {
     color: var(--wp--preset--color--white);
     text-decoration: none;
+}
+
+/*--------------------------------------------------------------
+# Breadcrumbs (single posts, above the title)
+--------------------------------------------------------------*/
+
+.edu-breadcrumbs ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.edu-breadcrumbs li {
+    display: inline;
+}
+
+.edu-breadcrumbs li + li::before {
+    content: "\203A";
+    content: "\203A" / "";
+    margin: 0 0.4em;
+    font-size: 1.3em;
+    line-height: 1;
 }
 
 /*--------------------------------------------------------------

@@ -26,6 +26,7 @@ function load_custom_modules() {
         'admin-features.php',            // Word Count, TextHover Cleaner
         'admin-post-filters.php',        // "Last updated" stale-post filter on Posts list
         'shortcodes.php',                // All shortcodes
+        'breadcrumbs.php',               // Single posts: Home > Category trail above the title, BreadcrumbList schema
         'welcome-email.php',             // Welcome email & magic link
         'post-content-fixer.php',        // Dash fixer & self-link remover (cron)
         'category-redirect-manager.php', // Auto 301 redirects on category slug rename
