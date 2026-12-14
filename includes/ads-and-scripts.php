@@ -40,7 +40,7 @@ function should_show_ads() {
  * Add Google AdSense, Instant Page, and Menu Collapse scripts to head
  * 
  * - Google AdSense: Only loads for non-admin/subscriber users
- * - Instant Page: Preloads pages on hover for faster navigation
+ * - Instant Page: Preloads pages on hover in browsers without speculation rules
  * - Menu Collapse: Handles submenu toggle functionality
  * @return void
  */
@@ -50,44 +50,20 @@ function add_frontend_scripts() {
         echo get_option('edu_blog_adsense_code', EDU_BLOG_DEFAULT_ADSENSE);
     endif; ?>
     
-    <!-- Instant Page - Preload on hover -->
-    <script src="//instant.page/5.2.0" type="module" integrity="sha384-jnZyxPjiipYXnSU0ygqeac2q7CVYMbh84q0uHVRRxEtvFPiQYbXWUorga2aqZJ0z"></script>
-    
-    <!-- Submenu Toggle Handler -->
-    <script>
-    (function() {
-        const submenus = document.querySelectorAll('.wp-block-navigation-submenu');
-
-        submenus.forEach(submenu => {
-            submenu.addEventListener('click', function(e) {
-                const clickedElement = e.target.closest('.wp-block-navigation-submenu');
-                
-                if (clickedElement === this) {
-                    e.stopPropagation();
-                    this.classList.toggle('open');
-                    
-                    // Close sibling submenus
-                    const parent = this.parentElement;
-                    const siblings = parent.querySelectorAll(':scope > .wp-block-navigation-submenu');
-                    siblings.forEach(sibling => {
-                        if (sibling !== this && sibling.classList.contains('open')) {
-                            sibling.classList.remove('open');
-                        }
-                    });
-                }
-            });
-        });
-
-        // Close submenus when clicking outside
-        document.addEventListener('click', function(e) {
-            if (!e.target.closest('.wp-block-navigation-submenu')) {
-                submenus.forEach(submenu => {
-                    submenu.classList.remove('open');
-                });
-            }
-        });
-    })();
+    <!-- Prefetch on hover: WordPress speculation rules do this; Instant Page only where the browser lacks them -->
+    <script data-edu-now>
+    if (!(HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules'))) {
+        const instantPage = document.createElement('script');
+        instantPage.src = 'https://instant.page/5.2.0';
+        instantPage.type = 'module';
+        instantPage.integrity = 'sha384-jnZyxPjiipYXnSU0ygqeac2q7CVYMbh84q0uHVRRxEtvFPiQYbXWUorga2aqZJ0z';
+        instantPage.crossOrigin = 'anonymous';
+        document.head.appendChild(instantPage);
+    }
     </script>
+
+    <!-- Submenu Toggle Handler. Must not be delayed: data-edu-now -->
+    <script data-edu-now><?php echo file_get_contents(get_theme_file_path('assets/js/submenu-toggle.js')); ?></script>
     <?php
 }
 add_action('wp_head', 'add_frontend_scripts');
