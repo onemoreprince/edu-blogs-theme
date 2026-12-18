@@ -1,7 +1,21 @@
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"0","bottom":"0","left":"0","right":"0"},"blockGap":"10px"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
-<div class="wp-block-group" style="padding-top:0;padding-right:0;padding-bottom:0;padding-left:0"><!-- wp:paragraph {"fontSize":"small"} -->
-<p class="has-small-font-size">Last updated on:</p>
+<!-- wp:group {"className":"edu-post-dates","style":{"spacing":{"padding":{"top":"0","bottom":"0","left":"0","right":"0"},"blockGap":"6px"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group edu-post-dates" style="padding-top:0;padding-right:0;padding-bottom:0;padding-left:0"><!-- wp:group {"style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"fontSize":"small"} -->
+<p class="has-small-font-size">Published:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:post-date {"style":{"elements":{"link":{"color":{"text":"var:preset|color|base-2"}}}},"textColor":"base-2","fontSize":"small"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"edu-post-dates__updated","style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group edu-post-dates__updated"><!-- wp:paragraph {"fontSize":"small"} -->
+<p class="has-small-font-size" aria-hidden="true">·</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"fontSize":"small"} -->
+<p class="has-small-font-size">Updated:</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:post-date {"metadata":{"bindings":{"datetime":{"source":"core/post-data","args":{"field":"modified"}}}},"className":"wp-block-post-date__modified-date","style":{"elements":{"link":{"color":{"text":"var:preset|color|base-2"}}}},"textColor":"base-2","fontSize":"small"} /--></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->

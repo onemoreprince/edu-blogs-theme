@@ -530,3 +530,37 @@ function edu_post_date_modified_fallback($value, $name, $source_args, $block_ins
     return esc_attr(get_the_date('c', $post_id));
 }
 add_filter('block_bindings_source_value', 'edu_post_date_modified_fallback', 10, 5);
+
+/**
+ * Hide the "Updated" date when the post was never updated
+ *
+ * The post header (parts/post-meta.html) shows "Published: … · Updated: …".
+ * When the modified date falls on the same day as the publish date (or
+ * earlier), drop the whole "· Updated: …" group so only the publish date
+ * shows.
+ *
+ * @param string   $block_content Rendered block HTML
+ * @param array    $block         Parsed block
+ * @param WP_Block $instance      Block instance
+ * @return string Block HTML, or empty when there was no later update
+ */
+function edu_hide_unchanged_updated_date($block_content, $block, $instance) {
+    if (empty($block['attrs']['className']) || false === strpos($block['attrs']['className'], 'edu-post-dates__updated')) {
+        return $block_content;
+    }
+
+    $post_id = isset($instance->context['postId']) ? $instance->context['postId'] : get_the_ID();
+    if (!$post_id) {
+        return $block_content;
+    }
+
+    $published = get_post_timestamp($post_id, 'date');
+    $modified  = get_post_timestamp($post_id, 'modified');
+
+    if (!$published || !$modified || wp_date('Y-m-d', $modified) <= wp_date('Y-m-d', $published)) {
+        return '';
+    }
+
+    return $block_content;
+}
+add_filter('render_block_core/group', 'edu_hide_unchanged_updated_date', 10, 3);
