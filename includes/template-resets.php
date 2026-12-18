@@ -29,6 +29,8 @@ function edu_template_resets_list() {
         '4.10.0' => array('single'),
         // Published + last updated dates in the post header.
         '4.14.0' => array('parts/post-meta'),
+        // Remove side padding around the post header dates.
+        '4.14.1' => array('parts/post-meta'),
     );
 }
 
